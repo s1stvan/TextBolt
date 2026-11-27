@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<title>TextBolt – Beállítások</title>
+<link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../icons/icon48.png" alt="" width="32" height="32" />
+      <div>
+        <h1>TextBolt</h1>
+        <p class="muted">Rövidítések és beállítások</p>
+      </div>
+      <span id="badge" class="badge">Free</span>
+    </header>
+
+    <section class="card">
+      <h2>Új rövidítés</h2>
+      <form id="form">
+        <div class="field">
+          <label for="trigger">Rövidítés</label>
+          <input id="trigger" placeholder=";addr" maxlength="40" required />
+        </div>
+        <div class="field">
+          <label for="expansion">Teljes szöveg</label>
+          <textarea id="expansion" rows="3" placeholder="Amit a rövidítés helyett be akarsz szúrni..." required></textarea>
+        </div>
+        <p class="hint">
+          Használható helyőrzők: <code>{date}</code> <code>{time}</code> <code>{datetime}</code>
+          <code>{clipboard}</code> <span class="pro-only"><code>{cursor}</code> (Pro) – ide kerül a kurzor kiírás után.</span>
+        </p>
+        <button type="submit" id="save-btn">Hozzáadás</button>
+        <button type="button" id="cancel-edit" class="secondary" hidden>Mégsem</button>
+      </form>
+      <p id="limit-msg" class="warn" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Rövidítéseid (<span id="count">0</span>)</h2>
+        <input id="search" placeholder="Keresés..." />
+      </div>
+      <table id="table">
+        <thead><tr><th>Rövidítés</th><th>Szöveg</th><th></th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="empty" class="muted" hidden>Még nincs egyetlen rövidítésed sem – adj hozzá egyet fent.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mentés / visszaállítás <span class="badge pro small">Pro</span></h2>
+      <p class="muted">Az összes rövidítésed exportálása/importálása JSON fájlba.</p>
+      <div class="btn-row">
+        <button id="export-btn">Exportálás</button>
+        <button id="import-btn">Importálás</button>
+        <input type="file" id="import-file" accept="application/json" hidden />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Működés</h2>
+      <label class="switch-row">
+        <span>TextBolt bekapcsolva</span>
+        <input type="checkbox" id="enabled" />
+      </label>
+      <p class="muted">Gépelés közben egy rövidítés után üss szóközt, Tab-ot vagy Entert, és azonnal kicserélődik a teljes szövegre.</p>
+    </section>
+
+    <section class="card" id="license-card">
+      <h2>Pro licenc</h2>
+      <p id="license-status" class="muted">Jelenleg: ingyenes verzió (max. <span id="max-free"></span> rövidítés).</p>
+      <div class="field">
+        <label for="license-key">Licenckulcs</label>
+        <input id="license-key" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+      </div>
+      <div class="btn-row">
+        <button id="verify-btn">Aktiválás</button>
+        <a id="buy-link" href="#" target="_blank" rel="noopener" class="buy">Pro megvásárlása ⚡</a>
+      </div>
+      <p id="license-msg" class="warn" hidden></p>
+      <ul class="pro-list muted">
+        <li>Korlátlan számú rövidítés (ingyenesen: <span id="max-free2"></span>)</li>
+        <li><code>{cursor}</code> helyőrző – a kurzor automatikusan a megfelelő helyre kerül</li>
+        <li>Mentés / visszaállítás (JSON export-import)</li>
+      </ul>
+    </section>
+
+    <footer class="muted">
+      TextBolt – nyílt forráskódú (MIT licenc). Minden adat csak a te Chrome-fiókodban (chrome.storage.sync) tárolódik,
+      sehova nem küldünk semmit, kivéve a licenckulcs ellenőrzését a Gumroad szerverén, ha megadsz egyet.
+    </footer>
+  </div>
+
+  <script src="lib/snippets.js"></script>
+  <script src="lib/license.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

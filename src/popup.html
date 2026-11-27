@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<title>TextBolt</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="22" height="22" />
+    <h1>TextBolt</h1>
+    <span id="badge" class="badge">Free</span>
+  </header>
+
+  <label class="switch-row">
+    <span>Bekapcsolva</span>
+    <input type="checkbox" id="enabled" />
+  </label>
+
+  <div id="list" class="list"></div>
+
+  <p id="count" class="muted"></p>
+
+  <div class="actions">
+    <button id="manage">Kezelés / hozzáadás</button>
+  </div>
+
+  <footer>
+    <a id="upgrade" href="#" target="_blank" rel="noopener">Pro verzió ⚡</a>
+  </footer>
+
+  <script src="lib/snippets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
